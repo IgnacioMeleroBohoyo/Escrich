@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESCRICH - Servicios Profesionales</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Ajustes específicos para las tarjetas de servicios detalladas */
+        .tarjeta ul {
+            text-align: left;
+            padding: 0;
+            margin-top: 15px;
+            list-style: none;
+        }
+        .tarjeta ul li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            position: relative;
+            padding-left: 20px;
+        }
+        .tarjeta ul li::before {
+            content: "✓";
+            color: #c5a059;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .info-contacto {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-size: 0.85rem;
+            text-align: left;
+            color: #666;
+        }
+        .btn-broker {
+            display: inline-block;
+            margin: 10px 0;
+            color: #1f4d3a;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        /* Estilo WhatsApp pequeño */
+        .whatsapp-fixed {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            z-index: 10000;
+            transition: transform 0.3s ease;
+        }
+        .whatsapp-fixed img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        .whatsapp-fixed:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="imagenes/logo.jpeg" class="logo" alt="Logo Escrich">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="empresa.html">Empresa</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="oficinas.html">Oficinas</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="acceso.html" style="background: #c5a059; color: white; padding: 8px 15px; border-radius: 5px; margin-left: 15px;">Acceso Clientes</a>
+    </nav>
+</header>
+
+<section class="hero" data-animate>
+    <img src="imagenes/frachada.png" class="hero-img">
+    <div class="hero-text">
+        <h2>Servicios de ESCRICH</h2>
+        <p>Gestión integral: administración, legal, seguros y servicios técnicos</p>
+    </div>
+</section>
+
+<section data-animate>
+    <h2>Soluciones Integrales para su Comunidad</h2>
+    <div class="servicios">
+        
+        <div class="tarjeta" data-animate>
+            <i class="fa-solid fa-scale-balanced icono"></i>
+            <h3>Abogados Escrich</h3>
+            <p><strong>Departamento Jurídico Propio.</strong> Asesoramiento legal rápido, eficaz y sin intermediarios.</p>
+            <ul>
+                <li>Reclamación de morosos</li>
+                <li>Conflictos entre vecinos</li>
+                <li>Ley de Propiedad Horizontal</li>
+                <li>Redacción y revisión de contratos</li>
+            </ul>
+        </div>
+
+        <div class="tarjeta" data-animate>
+            <i class="fa-solid fa-coins icono"></i>
+            <h3>Administración de Fincas</h3>
+            <p>Gestión integral de comunidades con transparencia total.</p>
+            <ul>
+                <li>Contabilidad y control de gastos</li>
+                <li>Emisión de recibos</li>
+                <li>Convocatoria y asistencia a juntas</li>
+                <li>Redacción de actas</li>
+            </ul>
+        </div>
+
+        <div class="tarjeta" data-animate>
+            <i class="fa-solid fa-screwdriver-wrench icono"></i>
+            <h3>Mantenimiento</h3>
+            <p>Garantizamos el buen estado del edificio y sus instalaciones.</p>
+            <ul>
+                <li>Gestión de averías 24h</li>
+                <li>Coordinación de proveedores</li>
+                <li>Seguimiento de reparaciones</li>
+                <li>Gestión de servicios técnicos</li>
+            </ul>
+        </div>
+
+        <div class="tarjeta" data-animate>
+            <i class="fa-solid fa-user-shield icono"></i>
+            <h3>Seguros de Impago</h3>
+            <p>Protegemos a los propietarios frente al riesgo de impago de alquiler.</p>
+            <ul>
+                <li>Cobertura de rentas impagadas</li>
+                <li>Defensa jurídica incluida</li>
+                <li>Estudio de solvencia del inquilino</li>
+                <li>Gestión de desahucios</li>
+            </ul>
+        </div>
+
+        <div class="tarjeta" data-animate>
+            <i class="fa-solid fa-shield-halved icono"></i>
+            <h3>Seguros y Mediación</h3>
+            <p>Optimizamos sus seguros para la mejor cobertura al mejor precio.</p>
+            <ul>
+                <li>Seguros de comunidad y hogar</li>
+                <li>Revisión de pólizas existentes</li>
+                <li>Gestión integral de siniestros</li>
+            </ul>
+            <a href="http://gsfbroker.com/" target="_blank" class="btn-broker">Info GSF Bróker</a>
+            <div class="info-contacto">
+                <p>Avda. Madrid, 14, 45003 Toledo</p>
+                <p>Tel: +34 925 23 48 33</p>
+            </div>
+        </div>
+
+        <div class="tarjeta" data-animate>
+            <i class="fa-solid fa-file-circle-check icono"></i>
+            <h3>Servicios Técnicos</h3>
+            <p>Cumplimiento de normativa y gestión inmobiliaria.</p>
+            <ul>
+                <li>Certificados Energéticos</li>
+                <li>Registro oficial de inmuebles</li>
+                <li>Asesoramiento en compraventa</li>
+                <li>Gestión de patrimonio inmobiliario</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section data-animate style="text-align: center; background: #f4f1ea; padding: 40px 20px; border-radius: 15px; margin: 40px 20px;">
+    <h3 style="color: #1f4d3a; margin-bottom: 15px;">¿Busca un servicio integral?</h3>
+    <p style="max-width: 700px; margin: auto; margin-bottom: 25px;">
+        “Nos encargamos de todo: administración, legal, seguros y gestión técnica, para que usted solo tenga que disfrutar de su propiedad.”
+    </p>
+    <a href="contacto.html" class="btn-premium" style="text-decoration: none;">SOLICITAR PRESUPUESTO SIN COMPROMISO</a>
+</section>
+
+<footer>
+    <p>© 2026 ESCRICH Administración de Fincas</p>
+</footer>
+
+<a href="https://wa.me/34911213220?text=Hola" class="whatsapp-fixed" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+</a>
+
+<script>
+    function toggleMenu(){
+        const menu = document.getElementById("menu");
+        menu.classList.toggle("activo");
+    }
+
+    const elementos = document.querySelectorAll('[data-animate]');
+    function mostrarScroll(){
+        const trigger = window.innerHeight * 0.9;
+        elementos.forEach(el => {
+            const top = el.getBoundingClientRect().top;
+            if(top < trigger) el.classList.add('activo');
+        });
+    }
+    window.addEventListener('scroll', mostrarScroll);
+    window.addEventListener('load', mostrarScroll);
+</script>
+
+</body>
+</html>

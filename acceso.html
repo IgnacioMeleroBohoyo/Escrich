@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESCRICH - Registro Oficina Virtual</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --dorado: #c5a059;
+            --verde: #1f4d3a;
+        }
+
+        .registro-container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-top: 6px solid var(--dorado);
+        }
+
+        .registro-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .registro-header i {
+            font-size: 3rem;
+            color: var(--verde);
+            margin-bottom: 15px;
+        }
+
+        .registro-header h2 {
+            color: var(--verde);
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .registro-header p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            color: var(--dorado);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: var(--dorado);
+            outline: none;
+            box-shadow: 0 0 8px rgba(197, 160, 89, 0.2);
+        }
+
+        .form-group textarea {
+            padding-left: 15px; /* Sin icono para el textarea para más espacio */
+            resize: none;
+        }
+
+        .btn-enviar-registro {
+            width: 100%;
+            background: var(--verde);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-enviar-registro:hover {
+            background: var(--dorado);
+        }
+
+        .footer-nota {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Botón de WhatsApp pequeño */
+        .whatsapp-fixed {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            z-index: 10000;
+        }
+        
+        .btn-acceso-nav {
+            background: var(--dorado);
+            color: white !important;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="imagenes/logo.jpeg" class="logo" alt="Logo Escrich">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="empresa.html">Empresa</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="oficinas.html">Oficinas</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="acceso.html" class="btn-acceso-nav">Acceso Clientes</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <img src="imagenes/frachada.png" class="hero-img">
+    <div class="hero-text">
+        <h2>Área de Propietarios</h2>
+        <p>Gestione su comunidad de forma digital y transparente</p>
+    </div>
+</section>
+
+<div class="registro-container">
+    <div class="registro-header">
+        <i class="fa-solid fa-user-plus"></i>
+        <h2>Solicitud de Alta</h2>
+        <p>Complete sus datos para crear su perfil en nuestra oficina virtual</p>
+    </div>
+
+    <form action="https://formspree.io/f/tu-id" method="POST">
+        <div class="form-group">
+            <label>Nombre y Apellidos</label>
+            <i class="fa-solid fa-user"></i>
+            <input type="text" name="nombre_apellidos" placeholder="Nombre completo" required>
+        </div>
+
+        <div class="form-group">
+            <label>Comunidad de Propietarios</label>
+            <i class="fa-solid fa-building"></i>
+            <input type="text" name="comunidad" placeholder="Nombre o dirección del edificio" required>
+        </div>
+
+        <div class="form-group">
+            <label>Teléfono</label>
+            <i class="fa-solid fa-phone"></i>
+            <input type="tel" name="telefono" placeholder="Ej: 600 000 000" required>
+        </div>
+
+        <div class="form-group">
+            <label>Correo Electrónico</label>
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" name="email" placeholder="sucorreo@ejemplo.com" required>
+        </div>
+
+        <div class="form-group">
+            <label>Descripción / Observaciones</label>
+            <textarea name="descripcion" rows="4" placeholder="Indique su portal, piso o cualquier otra información relevante..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-enviar-registro">SOLICITAR ACCESO</button>
+    </form>
+
+    <p class="footer-nota">Un administrador revisará su solicitud y recibirá sus claves por correo en un plazo de 24/48h.</p>
+</div>
+
+<footer>
+    <p>© 2026 ESCRICH Administración de Fincas</p>
+</footer>
+
+<a href="https://wa.me/34911213220" class="whatsapp-fixed" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+</a>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

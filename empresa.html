@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESCRICH - Empresa</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .whatsapp-fixed { position: fixed; bottom: 20px; right: 20px; width: 45px; height: 45px; z-index: 10000; transition: transform 0.3s ease; }
+        .whatsapp-fixed img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+        .whatsapp-fixed:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+<header>
+    <img src="imagenes/logo.jpeg" class="logo" alt="Logo Escrich">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="menu">
+    <a href="index.html">Inicio</a>
+    <a href="empresa.html">Empresa</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="oficinas.html">Oficinas</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="acceso.html" style="background: #c5a059; color: white; padding: 8px 15px; border-radius: 5px; margin-left: 15px;">Acceso Clientes</a>
+</nav>
+</header>
+<section class="hero" data-animate>
+    <img src="imagenes/frachada.png" class="hero-img">
+    <div class="hero-text">
+        <h2>Sobre Nosotros</h2>
+        <p>Experiencia y cercanía al servicio de su comunidad</p>
+    </div>
+</section>
+<section data-animate>
+    <h2>Nuestra Historia</h2>
+    <p style="text-align: center; max-width: 800px; margin: auto;">ESCRICH nace con el objetivo de profesionalizar la administración de fincas, aportando transparencia y soluciones reales a los propietarios de Torrejón de Ardoz.</p>
+</section>
+<footer><p>© 2026 ESCRICH Administración de Fincas</p></footer>
+<a href="https://wa.me/34911213220" class="whatsapp-fixed" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"></a>
+<script src="js/main.js"></script>
+</body>
+</html>
